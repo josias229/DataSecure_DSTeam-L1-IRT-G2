@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mentions Légales — DataSecure</title>
+    <meta name="description"
+        content="Mentions légales de DataSecure : protection des données, confidentialité, conditions d'utilisation.">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at 10% 20%, rgb(239, 246, 255) 0%, rgb(248, 250, 252) 90%);
+            transition: background-color 0.3s ease;
+        }
+
+        .dark body {
+            background: radial-gradient(circle at 10% 20%, rgb(15, 23, 42) 0%, rgb(30, 41, 59) 90%);
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+        }
+
+        .dark .glass-panel {
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid rgba(30, 41, 59, 0.6);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        .legal-content h2 {
+            color: #0ea5a4;
+            font-weight: 700;
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .legal-content h3 {
+            color: #374151;
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+            font-size: 1.25rem;
+        }
+
+        .dark .legal-content h3 {
+            color: #d1d5db;
+        }
+
+        .legal-content p {
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .legal-content ul {
+            list-style-type: disc;
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .legal-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        .legal-section {
+            transition: all 0.3s ease;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+        }
+
+        .legal-section:hover {
+            background-color: rgba(14, 165, 164, 0.05);
+        }
+
+        .dark .legal-section:hover {
+            background-color: rgba(14, 165, 164, 0.1);
+        }
+
+        .back-to-home {
+            transition: all 0.3s ease;
+        }
+
+        .back-to-home:hover {
+            transform: translateX(-5px);
+        }
+    </style>
+</head>
+
+<body class="font-inter text-gray-900 dark:text-gray-100 transition-colors duration-300">
+
+    <!-- Navigation -->
+    <header class="fixed top-5 left-1/2 transform -translate-x-1/2 w-[calc(100%-48px)] max-w-7xl z-50 rounded-2xl">
+        <nav class="glass-panel rounded-2xl">
+            <div class="container mx-auto px-6 py-3">
+                <div class="flex items-center justify-between">
+                    <!-- Logo -->
+                    <a href="index.html" class="flex items-center">
+                        <img src="assets/images/dataseculogo.png" alt="Logo DataSecure" class="h-16 object-contain">
+                    </a>
+                </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="pt-32 pb-20 md:pt-40 md:pb-28">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <!-- Page Header -->
+            <div class="text-center mb-12">
+                <a href="index.html"
+                    class="inline-flex items-center text-primary hover:text-primary-dark mb-6 back-to-home">
+                    <i class="fas fa-arrow-left mr-2"></i>
+                    Retour à l'accueil
+                </a>
+                <h1
+                    class="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-gray-900 to-gray-700 dark:from-white dark:to-gray-300 bg-clip-text text-transparent">
+                    Mentions Légales
+                </h1>
+                <p class="text-lg text-gray-600 dark:text-gray-300">
+                    Informations légales concernant l'entreprise DataSecure et les conditions d'utilisation du site.
+                </p>
+                <div class="mt-4 text-sm text-gray-500 dark:text-gray-400">
+                    Dernière mise à jour : <span id="currentDate"></span>
+                </div>
+            </div>
+
+            <!-- Legal Content -->
+            <div class="glass-panel rounded-2xl p-8 legal-content">
+
+                <!-- Section 1: Éditeur du site -->
+                <div class="legal-section">
+                    <h2>1. Éditeur du site</h2>
+                    <p>
+                        Le site <strong>www.datasecure.bj</strong> est édité par :
+                    </p>
+                    <div class="mt-4 ml-4 space-y-2">
+                        <p><strong>DataSecure SAS</strong></p>
+                        <p>Capital social : 50 000 000 FCFA</p>
+                        <p>RCCM : RB/COT/2024/B/1234</p>
+                        <p>IFU : 1234567890123</p>
+                        <p>Siège social : Rue 123, Quartier Les Cocotiers, Cotonou, Bénin</p>
+                        <p>Téléphone : +229 61 00 00 00</p>
+                        <p>Email : contact@datasecure.bj</p>
+                        <p>Directeur de la publication : Josias AMOUSSOU</p>
+                    </div>
+                </div>
+
+                <!-- Section 2: Hébergement -->
+                <div class="legal-section">
+                    <h2>2. Hébergement</h2>
+                    <p>
+                        Le site est hébergé par :
+                    </p>
+                    <div class="mt-4 ml-4 space-y-2">
+                        <p><strong>Amazon Web Services (AWS)</strong></p>
+                        <p>Amazon Web Services, Inc.</p>
+                        <p>410 Terry Avenue North</p>
+                        <p>Seattle, WA 98109-5210</p>
+                        <p>États-Unis</p>
+                        <p>Site : <a href="https://aws.amazon.com"
+                                class="text-primary hover:underline">aws.amazon.com</a></p>
+                    </div>
+                </div>
+
+                <!-- Section 3: Propriété intellectuelle -->
+                <div class="legal-section">
+                    <h2>3. Propriété intellectuelle</h2>
+                    <p>
+                        L'ensemble de ce site relève de la législation béninoise et internationale sur le droit d'auteur
+                        et la propriété intellectuelle.
+                    </p>
+                    <p>
+                        Tous les droits de reproduction sont réservés, y compris pour les documents téléchargeables et
+                        les représentations iconographiques et photographiques.
+                    </p>
+                    <h3>3.1. Logos et marques</h3>
+                    <p>
+                        Les logos et marques présents sur ce site sont des marques déposées. Toute reproduction, totale
+                        ou partielle, de ces marques sans autorisation expresse est prohibée.
+                    </p>
+                    <h3>3.2. Contenu</h3>
+                    <p>
+                        La reproduction de tout ou partie de ce site sur un support électronique quel qu'il soit est
+                        formellement interdite sauf autorisation expresse du directeur de la publication.
+                    </p>
+                </div>
+
+                <!-- Section 4: Protection des données personnelles -->
+                <div class="legal-section">
+                    <h2>4. Protection des données personnelles</h2>
+                    <p>
+                        Conformément à la loi n°2017-20 du 20 avril 2018 portant protection des données à caractère
+                        personnel en République du Bénin et au Règlement Général sur la Protection des Données (RGPD) de
+                        l'Union Européenne.
+                    </p>
+
+                    <h3>4.1. Données collectées</h3>
+                    <p>
+                        Nous collectons uniquement les données nécessaires à la fourniture de nos services :
+                    </p>
+                    <ul>
+                        <li>Données d'identification (nom, prénom, email, téléphone)</li>
+                        <li>Données professionnelles (entreprise, fonction)</li>
+                        <li>Données techniques (adresse IP, logs de connexion)</li>
+                        <li>Données de communication (messages échangés)</li>
+                    </ul>
+
+                    <h3>4.2. Finalités du traitement</h3>
+                    <p>
+                        Les données collectées sont utilisées pour :
+                    </p>
+                    <ul>
+                        <li>Répondre à vos demandes de contact</li>
+                        <li>Fournir nos services de cybersécurité</li>
+                        <li>Améliorer notre site et nos services</li>
+                        <li>Envoyer des communications professionnelles (avec votre consentement)</li>
+                    </ul>
+
+                    <h3>4.3. Durée de conservation</h3>
+                    <p>
+                        Les données sont conservées pendant la durée nécessaire à la réalisation des finalités pour
+                        lesquelles elles sont collectées, et conformément aux obligations légales.
+                    </p>
+
+                    <h3>4.4. Vos droits</h3>
+                    <p>
+                        Conformément à la législation applicable, vous disposez des droits suivants :
+                    </p>
+                    <ul>
+                        <li>Droit d'accès à vos données</li>
+                        <li>Droit de rectification</li>
+                        <li>Droit à l'effacement</li>
+                        <li>Droit à la limitation du traitement</li>
+                        <li>Droit à la portabilité des données</li>
+                        <li>Droit d'opposition</li>
+                    </ul>
+                    <p>
+                        Pour exercer ces droits, contactez notre délégué à la protection des données à l'adresse : <a
+                            href="mailto:dpo@datasecure.bj" class="text-primary hover:underline">dpo@datasecure.bj</a>
+                    </p>
+
+                    <h3>4.5. Sécurité des données</h3>
+                    <p>
+                        Nous mettons en œuvre toutes les mesures techniques et organisationnelles nécessaires pour
+                        assurer la sécurité et la confidentialité de vos données personnelles.
+                    </p>
+                </div>
+
+                <!-- Section 5: Cookies -->
+                <div class="legal-section">
+                    <h2>5. Cookies</h2>
+                    <p>
+                        Notre site utilise des cookies pour améliorer votre expérience de navigation.
+                    </p>
+
+                    <h3>5.1. Types de cookies utilisés</h3>
+                    <ul>
+                        <li><strong>Cookies techniques :</strong> nécessaires au fonctionnement du site</li>
+                        <li><strong>Cookies analytiques :</strong> pour mesurer l'audience du site</li>
+                        <li><strong>Cookies de préférences :</strong> pour mémoriser vos choix (thème sombre/clair)</li>
+                    </ul>
+
+                    <h3>5.2. Gestion des cookies</h3>
+                    <p>
+                        Vous pouvez configurer votre navigateur pour refuser les cookies. Cependant, certaines
+                        fonctionnalités du site pourraient ne plus être accessibles.
+                    </p>
+                </div>
+
+                <!-- Section 6: Responsabilité -->
+                <div class="legal-section">
+                    <h2>6. Responsabilité</h2>
+                    <p>
+                        DataSecure s'efforce d'assurer au mieux de ses possibilités l'exactitude et la mise à jour des
+                        informations diffusées sur ce site, dont elle se réserve le droit de corriger, à tout moment et
+                        sans préavis, le contenu.
+                    </p>
+                    <p>
+                        DataSecure ne peut garantir l'exactitude, la précision ou l'exhaustivité des informations mises
+                        à disposition sur ce site.
+                    </p>
+                    <p>
+                        En conséquence, DataSecure décline toute responsabilité :
+                    </p>
+                    <ul>
+                        <li>Pour toute imprécision, inexactitude ou omission portant sur des informations disponibles
+                            sur le site</li>
+                        <li>Pour tous dommages résultant d'une intrusion frauduleuse d'un tiers ayant entraîné une
+                            modification des informations mises à disposition sur le site</li>
+                        <li>Et plus généralement pour tous dommages, directs ou indirects, quelles qu'en soient les
+                            causes, origines, natures ou conséquences</li>
+                    </ul>
+                </div>
+
+                <!-- Section 7: Liens hypertextes -->
+                <div class="legal-section">
+                    <h2>7. Liens hypertextes</h2>
+                    <p>
+                        La mise en place de liens hypertextes vers le site <strong>www.datasecure.bj</strong> est
+                        autorisée sous réserve de :
+                    </p>
+                    <ul>
+                        <li>Ne pas utiliser la technique du "lien profond"</li>
+                        <li>Ne pas utiliser le logo DataSecure sans autorisation préalable</li>
+                        <li>Indiquer clairement la source et la destination du lien</li>
+                    </ul>
+                    <p>
+                        DataSecure n'exerce aucun contrôle sur les sites liés et décline toute responsabilité quant à
+                        leur contenu.
+                    </p>
+                </div>
+
+                <!-- Section 8: Droit applicable et juridiction compétente -->
+                <div class="legal-section">
+                    <h2>8. Droit applicable et juridiction compétente</h2>
+                    <p>
+                        Les présentes mentions légales sont régies par le droit béninois.
+                    </p>
+                    <p>
+                        En cas de litige, et à défaut de solution amiable, les tribunaux de Cotonou seront seuls
+                        compétents.
+                    </p>
+                </div>
+
+                <!-- Section 9: Contact -->
+                <div class="legal-section">
+                    <h2>9. Contact</h2>
+                    <p>
+                        Pour toute question relative aux présentes mentions légales, vous pouvez nous contacter :
+                    </p>
+                    <div class="mt-4 ml-4 space-y-2">
+                        <p><strong>Par email :</strong> legal@datasecure.bj</p>
+                        <p><strong>Par téléphone :</strong> +229 61 00 00 00</p>
+                        <p><strong>Par courrier :</strong> DataSecure SAS, Rue 123, Quartier Les Cocotiers, Cotonou,
+                            Bénin</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Back to top button -->
+            <div class="text-center mt-8">
+                <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+                    class="inline-flex items-center text-primary hover:text-primary-dark">
+                    <i class="fas fa-arrow-up mr-2"></i>
+                    Retour en haut
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 pt-16 pb-8">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <!-- Column 1 -->
+                <div>
+                    <a href="index.html">
+                        <img src="assets/images/DSB.png" alt="Logo DataSecure" class="h-16 object-contain">
+                    </a>
+                    <p class="text-gray-400 mb-6">
+                        Expert en cybersécurité et protection des données pour les entreprises modernes. Sécurisez votre
+                        avenir dès aujourd'hui.
+                    </p>
+                </div>
+
+                <!-- Column 2 - Navigation -->
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-6">Navigation</h4>
+                    <ul class="space-y-3">
+                        <li><a href="index.html#home" class="hover:text-primary transition-colors">Accueil</a></li>
+                        <li><a href="index.html#about" class="hover:text-primary transition-colors">À propos</a></li>
+                        <li><a href="index.html#services" class="hover:text-primary transition-colors">Services</a></li>
+                        <li><a href="index.html#use-cases" class="hover:text-primary transition-colors">Cas d'usage</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Column 3 - Ressources -->
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-6">Ressources</h4>
+                    <ul class="space-y-3">
+                        <li><a href="index.html#testimonials"
+                                class="hover:text-primary transition-colors">Témoignages</a></li>
+                        <li><a href="index.html#contact" class="hover:text-primary transition-colors">Contact &
+                                Audit</a></li>
+                        <li><a href="mentions-legales.html"
+                                class="hover:text-primary transition-colors font-semibold">Mentions légales</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Politique de confidentialité</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Column 4 - Suivez-nous -->
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-6">Suivez-nous</h4>
+                    <p class="text-gray-400 mb-6">
+                        Restez informé de nos dernières actualités et alertes sécurité.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#"
+                            class="w-10 h-10 bg-gray-800 hover:bg-primary rounded-lg flex items-center justify-center transition-colors">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-gray-800 hover:bg-blue-400 rounded-lg flex items-center justify-center transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-gray-800 hover:bg-gray-900 rounded-lg flex items-center justify-center transition-colors">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-gray-800 hover:bg-red-600 rounded-lg flex items-center justify-center transition-colors">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-500 text-sm">
+                &copy; <span id="currentYear"></span> DataSecure. Tous droits réservés.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollToTop"
+        class="fixed bottom-8 right-8 w-12 h-12 bg-primary hover:bg-primary-dark text-white rounded-full shadow-lg flex items-center justify-center transition-all duration-300 z-40 opacity-0">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Theme Toggle Button -->
+    <button id="themeToggleFixed"
+        class="fixed bottom-8 left-8 w-12 h-12 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-700 dark:text-yellow-400 rounded-full shadow-lg flex items-center justify-center transition-all duration-300 z-40 opacity-0">
+        <i class="fas fa-moon"></i>
+        <i class="fas fa-sun hidden"></i>
+    </button>
+
+    <script>
+        // 1. Initialize current year and date
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // Format current date
+        const options = { year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('currentDate').textContent = new Date().toLocaleDateString('fr-FR', options);
+
+        // 2. Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobileMenuButton');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        if (mobileMenuButton) {
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                const icon = mobileMenuButton.querySelector('i');
+                if (mobileMenu.classList.contains('hidden')) {
+                    icon.className = 'fas fa-bars';
+                } else {
+                    icon.className = 'fas fa-times';
+                }
+            });
+        }
+
+        // 3. Dark/Light Mode Toggle
+        const themeToggleFixed = document.getElementById('themeToggleFixed');
+        const themeIconMoonFixed = themeToggleFixed.querySelector('.fa-moon');
+        const themeIconSunFixed = themeToggleFixed.querySelector('.fa-sun');
+
+        // Show fixed buttons after page loads
+        setTimeout(() => {
+            themeToggleFixed.classList.add('opacity-100');
+            document.getElementById('scrollToTop').classList.add('opacity-100');
+        }, 500);
+
+        // Check for saved theme
+        if (localStorage.getItem('theme') === 'dark' ||
+            (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            themeIconMoonFixed.classList.add('hidden');
+            themeIconSunFixed.classList.remove('hidden');
+        } else {
+            document.documentElement.classList.remove('dark');
+            themeIconMoonFixed.classList.remove('hidden');
+            themeIconSunFixed.classList.add('hidden');
+        }
+
+        themeToggleFixed.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+
+            if (document.documentElement.classList.contains('dark')) {
+                localStorage.setItem('theme', 'dark');
+                themeIconMoonFixed.classList.add('hidden');
+                themeIconSunFixed.classList.remove('hidden');
+            } else {
+                localStorage.setItem('theme', 'light');
+                themeIconMoonFixed.classList.remove('hidden');
+                themeIconSunFixed.classList.add('hidden');
+            }
+        });
+
+        // 4. Scroll to Top Button
+        const scrollToTopBtn = document.getElementById('scrollToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollToTopBtn.classList.remove('opacity-0');
+                scrollToTopBtn.classList.add('opacity-100');
+            } else {
+                scrollToTopBtn.classList.remove('opacity-100');
+                scrollToTopBtn.classList.add('opacity-0');
+            }
+        });
+
+        scrollToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // 5. Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    e.preventDefault();
+
+                    // Close mobile menu if open
+                    if (mobileMenu) {
+                        mobileMenu.classList.add('hidden');
+                        mobileMenuButton.querySelector('i').className = 'fas fa-bars';
+                    }
+
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

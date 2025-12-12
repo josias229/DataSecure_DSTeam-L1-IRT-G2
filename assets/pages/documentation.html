@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataSecure - Documentation</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Configuration Tailwind identique à index.html -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0ea5a4',
+                        'primary-dark': '#0b8584',
+                        'primary-light': 'rgba(14, 165, 164, 0.1)',
+                        danger: '#ef4444',
+                        success: '#10b981',
+                        'text-main': '#0f172a',
+                        'text-muted': '#64748b',
+                        'text-light': '#f8fafc',
+                        'glass-bg': 'rgba(255, 255, 255, 0.75)',
+                        'glass-border': 'rgba(255, 255, 255, 0.6)',
+                        'dark-glass-bg': 'rgba(15, 23, 42, 0.75)',
+                        'dark-glass-border': 'rgba(30, 41, 59, 0.6)',
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                    },
+                    backdropBlur: {
+                        xs: '2px',
+                    },
+                    boxShadow: {
+                        'glass': '0 8px 32px 0 rgba(31, 38, 135, 0.07)',
+                        'dark-glass': '0 8px 32px 0 rgba(0, 0, 0, 0.3)',
+                        'card': '0 10px 40px rgba(0, 0, 0, 0.08)',
+                        'card-dark': '0 10px 40px rgba(0, 0, 0, 0.2)',
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+        }
+        
+        .dark .glass-panel {
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid rgba(30, 41, 59, 0.6);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+        
+        body {
+            background: radial-gradient(circle at 10% 20%, rgb(239, 246, 255) 0%, rgb(248, 250, 252) 90%);
+            transition: background-color 0.3s ease;
+        }
+        
+        .dark body {
+            background: radial-gradient(circle at 10% 20%, rgb(15, 23, 42) 0%, rgb(30, 41, 59) 90%);
+        }
+        
+        /* Boutons avec le même style que index.html */
+        .btn-primary {
+            background-color: #0ea5a4;
+            color: white;
+            font-weight: 600;
+            padding: 12px 24px;
+            border-radius: 9999px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(14, 165, 164, 0.2);
+        }
+        
+        .btn-primary:hover {
+            background-color: #0b8584;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(14, 165, 164, 0.3);
+        }
+        
+        .btn-secondary {
+            border: 2px solid #d1d5db;
+            color: #374151;
+            font-weight: 600;
+            padding: 12px 24px;
+            border-radius: 9999px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            border-color: #0ea5a4;
+            color: #0ea5a4;
+        }
+        
+        .dark .btn-secondary {
+            border-color: #4b5563;
+            color: #d1d5db;
+        }
+        
+        .dark .btn-secondary:hover {
+            border-color: #0ea5a4;
+            color: #0ea5a4;
+        }
+        
+        .simple-card {
+            transition: all 0.3s ease;
+        }
+        
+        .simple-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        
+        /* Animation fade-in identique à index.html */
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="font-inter text-gray-900 dark:text-gray-100 transition-colors duration-300">
+
+    <!-- Navigation identique à index.html -->
+    <header class="fixed top-5 left-1/2 transform -translate-x-1/2 w-[calc(100%-48px)] max-w-7xl z-50 rounded-2xl">
+        <nav class="glass-panel rounded-2xl">
+            <div class="container mx-auto px-6 py-3">
+                <div class="flex items-center justify-between">
+                    <!-- Logo -->
+                    <a href="index.html" class="flex items-center">
+                        <img src="/assets/images/dataseculogo.png" alt="Logo" class="h-16 object-contain">
+                    </a>
+                    
+                    <!-- Desktop Navigation -->
+                    <div class="hidden md:flex items-center space-x-8">
+                        <a href="/index.html" class="font-medium hover:text-primary transition-colors">Accueil</a>
+                        <a href="/dashboard.html" class="font-medium hover:text-primary transition-colors">Dashboard</a>
+                        <a href="#top" class="font-medium text-primary transition-colors">Documentation</a>
+                    </div>
+
+                    <!-- Right Side -->
+                    <div class="flex items-center space-x-4">
+                        <!-- CTA Button -->
+                        <a href="dashboard.html" class="hidden md:inline-flex items-center btn-primary">
+                            Accéder au Dashboard
+                            <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+
+                        <!-- Mobile Menu Button -->
+                        <button id="mobileMenuButton" class="md:hidden text-2xl">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mobile Navigation -->
+                <div id="mobileMenu" class="md:hidden mt-4 hidden">
+                    <div class="flex flex-col space-y-4 py-4">
+                        <a href="index.html" class="font-medium hover:text-primary transition-colors">Accueil</a>
+                        <a href="dashboard.html" class="font-medium hover:text-primary transition-colors">Dashboard</a>
+                        <a href="#top" class="font-medium text-primary transition-colors">Documentation</a>
+                        <a href="dashboard.html" class="btn-primary text-center">
+                            Accéder au Dashboard
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="pt-32 pb-20 animate-fade-in-up">
+        <div class="container mx-auto px-6">
+            <!-- En-tête -->
+            <div class="text-center mb-16">
+                <span class="inline-block font-bold text-primary uppercase tracking-wider text-sm mb-4">
+                    Documentation Technique
+                </span>
+
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-black leading-tight mb-6">
+                    DataSecure : Comment ça marche ?
+                </h1>
+
+                <p class="text-lg text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
+                    Découvrez l'architecture, les outils et la logique métier derrière notre plateforme de cybersécurité.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="/dashboard.html" class="inline-flex items-center justify-center btn-primary">
+                        Tester le Dashboard
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                    <a href="/index.html" class="inline-flex items-center justify-center btn-secondary">
+                        <i class="fas fa-home mr-2"></i>
+                        Retour à l'accueil
+                    </a>
+                </div>
+            </div>
+
+            <!-- Section 1: Outils utilisés -->
+            <section class="mb-20">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-gray-900 to-gray-700 dark:from-white dark:to-gray-300 bg-clip-text text-transparent">
+                        Outils Technologiques
+                    </h2>
+                    <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                        Les technologies modernes qui alimentent notre plateforme
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Outil 1 -->
+                    <div class="simple-card glass-panel rounded-2xl p-6 border border-gray-100 dark:border-gray-700">
+                        <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-xl flex items-center justify-center mb-4">
+                            <i class="fab fa-html5 text-blue-600 dark:text-blue-400 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">HTML5</h3>
+                        <p class="text-gray-600 dark:text-gray-300">
+                            Structure sémantique de toutes nos pages web avec une organisation optimale.
+                        </p>
+                    </div>
+                    
+                    <!-- Outil 2 -->
+                    <div class="simple-card glass-panel rounded-2xl p-6 border border-gray-100 dark:border-gray-700">
+                        <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900/30 rounded-xl flex items-center justify-center mb-4">
+                            <i class="fab fa-css3-alt text-purple-600 dark:text-purple-400 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Tailwind CSS</h3>
+                        <p class="text-gray-600 dark:text-gray-300">
+                            Framework CSS utilitaire pour un design responsive et moderne.
+                        </p>
+                    </div>
+                    
+                    <!-- Outil 3 -->
+                    <div class="simple-card glass-panel rounded-2xl p-6 border border-gray-100 dark:border-gray-700">
+                        <div class="w-12 h-12 bg-yellow-100 dark:bg-yellow-900/30 rounded-xl flex items-center justify-center mb-4">
+                            <i class="fab fa-js-square text-yellow-600 dark:text-yellow-400 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">JavaScript</h3>
+                        <p class="text-gray-600 dark:text-gray-300">
+                            Logique métier complète, validations et interactions dynamiques.
+                        </p>
+                    </div>
+                    
+                    <!-- Outil 4 -->
+                    <div class="simple-card glass-panel rounded-2xl p-6 border border-gray-100 dark:border-gray-700">
+                        <div class="w-12 h-12 bg-red-100 dark:bg-red-900/30 rounded-xl flex items-center justify-center mb-4">
+                            <i class="fas fa-chart-pie text-red-600 dark:text-red-400 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Chart.js</h3>
+                        <p class="text-gray-600 dark:text-gray-300">
+                            Graphiques interactifs pour la visualisation des données de sécurité.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: Architecture -->
+            <section class="mb-20">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-gray-900 to-gray-700 dark:from-white dark:to-gray-300 bg-clip-text text-transparent">
+                        Architecture à 3 Couches
+                    </h2>
+                    <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                        Une organisation claire pour une maintenance facile
+                    </p>
+                </div>
+                
+                <div class="bg-gradient-to-r from-primary/10 to-primary/5 dark:from-primary/20 dark:to-primary/10 rounded-2xl p-8">
+                    <div class="space-y-8">
+                        <!-- Couche 1 -->
+                        <div class="flex items-start">
+                            <div class="step-number bg-primary text-white">1</div>
+                            <div class="flex-1">
+                                <h3 class="text-2xl font-bold mb-3">Interface Utilisateur (UI)</h3>
+                                <p class="text-gray-600 dark:text-gray-300 mb-4">
+                                    Ce que voit et utilise le client. Tous les boutons, formulaires, tableaux et graphiques.
+                                </p>
+                                <div class="bg-white/50 dark:bg-gray-800/50 p-4 rounded-lg">
+                                    <p class="font-medium text-primary">Exemples : Landing page, formulaire de connexion, dashboard avec graphiques</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Couche 2 -->
+                        <div class="flex items-start">
+                            <div class="step-number bg-green-500 text-white">2</div>
+                            <div class="flex-1">
+                                <h3 class="text-2xl font-bold mb-3">Logique Métier</h3>
+                                <p class="text-gray-600 dark:text-gray-300 mb-4">
+                                    Le "cerveau" qui gère les règles, validations et opérations de l'application.
+                                </p>
+                                <div class="bg-white/50 dark:bg-gray-800/50 p-4 rounded-lg">
+                                    <p class="font-medium text-green-500">Exemples : Vérification des identifiants, création d'utilisateurs, gestion des alertes</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Couche 3 -->
+                        <div class="flex items-start">
+                            <div class="step-number bg-blue-500 text-white">3</div>
+                            <div class="flex-1">
+                                <h3 class="text-2xl font-bold mb-3">Stockage Local</h3>
+                                <p class="text-gray-600 dark:text-gray-300 mb-4">
+                                    Où toutes les informations sont sauvegardées pour être réutilisées.
+                                </p>
+                                <div class="bg-white/50 dark:bg-gray-800/50 p-4 rounded-lg">
+                                    <p class="font-medium text-blue-500">Exemples : Liste des utilisateurs, historique des alertes, paramètres de l'application</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Comment ça marche -->
+            <section class="mb-20">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-gray-900 to-gray-700 dark:from-white dark:to-gray-300 bg-clip-text text-transparent">
+                        Fonctionnement Pas à Pas
+                    </h2>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Connexion -->
+                    <div class="glass-panel rounded-2xl p-6 border border-gray-100 dark:border-gray-700">
+                        <h3 class="text-2xl font-bold mb-6 flex items-center">
+                            <i class="fas fa-sign-in-alt text-primary mr-3"></i>
+                            Connexion Utilisateur
+                        </h3>
+                        <ol class="space-y-4">
+                            <li class="flex items-start">
+                                <span class="bg-gray-200 dark:bg-gray-700 rounded-full w-8 h-8 flex items-center justify-center font-medium mr-4">1</span>
+                                <div>
+                                    <p class="font-medium">Entrée des identifiants</p>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">L'utilisateur saisit email et mot de passe</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="bg-gray-200 dark:bg-gray-700 rounded-full w-8 h-8 flex items-center justify-center font-medium mr-4">2</span>
+                                <div>
+                                    <p class="font-medium">Vérification stricte</p>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Validation contre esgis@gmail.com / demo</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="bg-gray-200 dark:bg-gray-700 rounded-full w-8 h-8 flex items-center justify-center font-medium mr-4">3</span>
+                                <div>
+                                    <p class="font-medium">Redirection sécurisée</p>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Accès au dashboard en cas de succès</p>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+                    
+                    <!-- Inscription -->
+                    <div class="glass-panel rounded-2xl p-6 border border-gray-100 dark:border-gray-700">
+                        <h3 class="text-2xl font-bold mb-6 flex items-center">
+                            <i class="fas fa-user-plus text-green-500 mr-3"></i>
+                            Inscription Client
+                        </h3>
+                        <ol class="space-y-4">
+                            <li class="flex items-start">
+                                <span class="bg-gray-200 dark:bg-gray-700 rounded-full w-8 h-8 flex items-center justify-center font-medium mr-4">1</span>
+                                <div>
+                                    <p class="font-medium">Formulaire complet</p>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">10 champs obligatoires à remplir</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="bg-gray-200 dark:bg-gray-700 rounded-full w-8 h-8 flex items-center justify-center font-medium mr-4">2</span>
+                                <div>
+                                    <p class="font-medium">Validation en temps réel</p>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Noms sans chiffres, email valide, etc.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="bg-gray-200 dark:bg-gray-700 rounded-full w-8 h-8 flex items-center justify-center font-medium mr-4">3</span>
+                                <div>
+                                    <p class="font-medium">Sécurité renforcée</p>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Mot de passe 8+ caractères avec spécial</p>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4: Dashboard -->
+            <section class="mb-20">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-gray-900 to-gray-700 dark:from-white dark:to-gray-300 bg-clip-text text-transparent">
+                        Dashboard - Centre de Contrôle
+                    </h2>
+                </div>
+                
+                <div class="glass-panel rounded-2xl p-8 border border-gray-100 dark:border-gray-700">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                        <!-- Vue d'ensemble -->
+                        <div class="bg-white/50 dark:bg-gray-800/50 rounded-xl p-6">
+                            <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                                <i class="fas fa-tachometer-alt text-primary text-xl"></i>
+                            </div>
+                            <h4 class="text-lg font-bold mb-3">Vue d'ensemble</h4>
+                            <ul class="space-y-2">
+                                <li class="flex items-center">
+                                    <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                                    Indicateurs KPI (4 cartes)
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                                    Graphiques interactifs (3 types)
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                                    Activité récente
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <!-- Gestion -->
+                        <div class="bg-white/50 dark:bg-gray-800/50 rounded-xl p-6">
+                            <div class="w-12 h-12 bg-green-500/10 rounded-lg flex items-center justify-center mb-4">
+                                <i class="fas fa-users text-green-500 text-xl"></i>
+                            </div>
+                            <h4 class="text-lg font-bold mb-3">Gestion</h4>
+                            <ul class="space-y-2">
+                                <li class="flex items-center">
+                                    <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                                    Utilisateurs (tableau)
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                                    Clients (cartes)
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                                    Annonces & messages
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <!-- Fonctionnalités -->
+                        <div class="bg-white/50 dark:bg-gray-800/50 rounded-xl p-6">
+                            <div class="w-12 h-12 bg-purple-500/10 rounded-lg flex items-center justify-center mb-4">
+                                <i class="fas fa-cogs text-purple-500 text-xl"></i>
+                            </div>
+                            <h4 class="text-lg font-bold mb-3">Fonctionnalités</h4>
+                            <ul class="space-y-2">
+                                <li class="flex items-center">
+                                    <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                                    Thème sombre/clair
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                                    Design responsive
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                                    Navigation fluide
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <a href="/dashboard.html" class="inline-flex items-center justify-center btn-primary">
+                            <i class="fas fa-play mr-2"></i>
+                            Tester le Dashboard
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 5: Stockage -->
+            <section class="mb-20">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-gray-900 to-gray-700 dark:from-white dark:to-gray-300 bg-clip-text text-transparent">
+                        Système de Stockage Local
+                    </h2>
+                </div>
+                
+                <div class="glass-panel rounded-2xl p-8 border border-gray-100 dark:border-gray-700">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-6">Données Sauvegardées</h3>
+                            <div class="space-y-6">
+                                <div class="flex items-start">
+                                    <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center mr-4">
+                                        <i class="fas fa-user text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold">Utilisateurs</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-400">Nom, email, rôle, statut, dates</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <div class="w-10 h-10 bg-green-500/10 rounded-lg flex items-center justify-center mr-4">
+                                        <i class="fas fa-building text-green-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold">Clients</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-400">Entreprise, secteur, contact, type</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <div class="w-10 h-10 bg-red-500/10 rounded-lg flex items-center justify-center mr-4">
+                                        <i class="fas fa-bell text-red-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold">Alertes</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-400">Type, sévérité, statut, dates</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h3 class="text-2xl font-bold mb-6">Avantages</h3>
+                            <div class="space-y-6">
+                                <div class="flex items-start">
+                                    <div class="w-10 h-10 bg-yellow-500/10 rounded-lg flex items-center justify-center mr-4">
+                                        <i class="fas fa-bolt text-yellow-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold">Rapide</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-400">Pas de connexion internet nécessaire</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <div class="w-10 h-10 bg-blue-500/10 rounded-lg flex items-center justify-center mr-4">
+                                        <i class="fas fa-shield-alt text-blue-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold">Sécurisé</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-400">Données restent sur votre machine</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <div class="w-10 h-10 bg-purple-500/10 rounded-lg flex items-center justify-center mr-4">
+                                        <i class="fas fa-sync text-purple-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold">Persistant</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-400">Conservé entre les sessions</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 6: Workflows -->
+            <section class="mb-20">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-gray-900 to-gray-700 dark:from-white dark:to-gray-300 bg-clip-text text-transparent">
+                        Workflows Métier
+                    </h2>
+                </div>
+                
+                <div class="space-y-8">
+                    <!-- Workflow 1 -->
+                    <div class="glass-panel rounded-2xl p-6 border border-gray-100 dark:border-gray-700">
+                        <h3 class="text-2xl font-bold mb-6">Workflow : Gestion d'une Alerte</h3>
+                        
+                        <div class="flex flex-col md:flex-row items-center justify-between space-y-6 md:space-y-0">
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-red-500 rounded-full flex items-center justify-center mx-auto mb-3">
+                                    <i class="fas fa-exclamation text-white text-2xl"></i>
+                                </div>
+                                <p class="font-medium">Détection</p>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">Manuelle ou automatique</p>
+                            </div>
+                            
+                            <i class="fas fa-arrow-right text-primary text-2xl hidden md:block"></i>
+                            
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-orange-500 rounded-full flex items-center justify-center mx-auto mb-3">
+                                    <i class="fas fa-analytics text-white text-2xl"></i>
+                                </div>
+                                <p class="font-medium">Analyse</p>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">Classification & priorisation</p>
+                            </div>
+                            
+                            <i class="fas fa-arrow-right text-primary text-2xl hidden md:block"></i>
+                            
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-3">
+                                    <i class="fas fa-check text-white text-2xl"></i>
+                                </div>
+                                <p class="font-medium">Résolution</p>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">Actions correctives</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Workflow 2 -->
+                    <div class="glass-panel rounded-2xl p-6 border border-gray-100 dark:border-gray-700">
+                        <h3 class="text-2xl font-bold mb-6">Workflow : Cycle de Vie Client</h3>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="bg-white/50 dark:bg-gray-800/50 p-4 rounded-lg">
+                                <h4 class="font-bold mb-2 text-primary">Inscription</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">
+                                    Formulaire → validation → création compte
+                                </p>
+                            </div>
+                            
+                            <div class="bg-white/50 dark:bg-gray-800/50 p-4 rounded-lg">
+                                <h4 class="font-bold mb-2 text-green-500">Configuration</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">
+                                    Paramétrage → formation → intégration
+                                </p>
+                            </div>
+                            
+                            <div class="bg-white/50 dark:bg-gray-800/50 p-4 rounded-lg">
+                                <h4 class="font-bold mb-2 text-blue-500">Surveillance</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">
+                                    Monitoring → rapports → support continu
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Conclusion -->
+            <div class="text-center pt-8 border-t border-gray-200 dark:border-gray-700">
+                <h3 class="text-3xl font-bold mb-6">🎯 En Résumé</h3>
+                <p class="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto mb-8">
+                    Nous avons développé une plateforme front-end complète qui simule un véritable système de gestion de cybersécurité. 
+                    Elle intègre authentification, dashboard interactif, graphiques en temps réel et gestion de données locale.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="/dashboard.html" class="inline-flex items-center justify-center btn-primary">
+                        <i class="fas fa-tachometer-alt mr-2"></i>
+                        Explorer le Dashboard
+                    </a>
+                    <a href="/index.html" class="inline-flex items-center justify-center btn-secondary">
+                        <i class="fas fa-home mr-2"></i>
+                        Retour à l'accueil
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 pt-16 pb-8">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 mb-12">
+                <!-- Column 1 -->
+                <div>
+                    <img src="/assets/images/DSB.png" alt="Logo" class="h-16 object-contain mb-6">
+                    <p class="text-gray-400">
+                        Documentation technique de la plateforme DataSecure. Tous les concepts expliqués simplement.
+                    </p>
+                </div>
+
+                <!-- Column 2 -->
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-6">Navigation</h4>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="hover:text-primary transition-colors">Accueil</a></li>
+                        <li><a href="dashboard.html" class="hover:text-primary transition-colors">Dashboard</a></li>
+                        <li><a href="#top" class="hover:text-primary transition-colors">Documentation</a></li>
+                        <li><a href="login.html" class="hover:text-primary transition-colors">Connexion</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3 -->
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-6">Projet</h4>
+                    <ul class="space-y-3">
+                        <li><span class="text-gray-400">Épreuve :</span> Contrôle Terminal</li>
+                        <li><span class="text-gray-400">Matière :</span> HTML/CSS/JavaScript</li>
+                        <li><span class="text-gray-400">Filière :</span> IRT - L1</li>
+                        <li><span class="text-gray-400">Date :</span> Décembre 2025</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-500 text-sm">
+                &copy; 2025 DataSecure. Documentation technique - Tous droits réservés.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollToTop"
+        class="fixed bottom-8 right-8 w-12 h-12 bg-primary hover:bg-primary-dark text-white rounded-full shadow-lg flex items-center justify-center transition-all duration-300 z-40">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Menu mobile (identique à index.html)
+        const mobileMenuButton = document.getElementById('mobileMenuButton');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileMenuButton.querySelector('i');
+            if (mobileMenu.classList.contains('hidden')) {
+                icon.className = 'fas fa-bars';
+            } else {
+                icon.className = 'fas fa-times';
+            }
+        });
+        
+        // Scroll to top
+        const scrollToTopBtn = document.getElementById('scrollToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollToTopBtn.style.opacity = '1';
+                scrollToTopBtn.style.transform = 'translateY(0)';
+            } else {
+                scrollToTopBtn.style.opacity = '0';
+                scrollToTopBtn.style.transform = 'translateY(20px)';
+            }
+        });
+        
+        scrollToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Animation on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in-up');
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        document.querySelectorAll('.simple-card, .glass-panel').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Thème automatique
+        if (localStorage.getItem('theme') === 'dark' || 
+            (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
+</body>
+</html>

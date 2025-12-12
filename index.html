@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataSecure — Protection & Confiance</title>
+    <meta name="description"
+        content="DataSecure : Audits de sécurité, protection des données et formation pour entreprises.">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+
+
+</head>
+
+<body class="font-inter text-gray-900 dark:text-gray-100 transition-colors duration-300">
+
+    <!-- Navigation -->
+    <header class="fixed top-5 left-1/2 transform -translate-x-1/2 w-[calc(100%-48px)] max-w-7xl z-50 rounded-2xl">
+        <nav class="glass-panel rounded-2xl">
+            <div class="container mx-auto px-6 py-3">
+                <div class="flex items-center justify-between">
+                    <!-- Logo -->
+                    <img src="assets/images/dataseculogo.png" alt="Logo" class="h-16 object-contain">
+                    <!-- Desktop Navigation - SIMPLIFIÉ -->
+                    <div class="hidden md:flex items-center space-x-8">
+                        <a href="#home" class="font-medium hover:text-primary transition-colors">Accueil</a>
+                        <a href="#about" class="font-medium hover:text-primary transition-colors">À propos</a>
+                        <a href="#services" class="font-medium hover:text-primary transition-colors">Services</a>
+                        <a href="#use-cases" class="font-medium hover:text-primary transition-colors">Cas d'usage</a>
+                        <a href="#testimonials" class="font-medium hover:text-primary transition-colors">Témoignages</a>
+                        <a href="#contact" class="font-medium hover:text-primary transition-colors">Contact</a>
+                    </div>
+
+                    <!-- Right Side -->
+                    <div class="flex items-center space-x-4">
+                        <!-- CTA Button - Exigence: "Demander un audit" -->
+                        <a href="login.html"
+                            class="hidden md:inline-flex items-center bg-primary hover:bg-primary-dark text-white font-semibold py-2 px-6 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-1">
+                            Connexion à DataSecure
+                        </a>
+
+                        <!-- Mobile Menu Button -->
+                        <button id="mobileMenuButton" class="md:hidden text-2xl">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mobile Navigation - SIMPLIFIÉ -->
+                <div id="mobileMenu" class="md:hidden mt-4 hidden">
+                    <div class="flex flex-col space-y-4 py-4">
+                        <a href="#home" class="font-medium hover:text-primary transition-colors">Accueil</a>
+                        <a href="#about" class="font-medium hover:text-primary transition-colors">À propos</a>
+                        <a href="#services" class="font-medium hover:text-primary transition-colors">Services</a>
+                        <a href="#use-cases" class="font-medium hover:text-primary transition-colors">Cas d'usage</a>
+                        <a href="#testimonials" class="font-medium hover:text-primary transition-colors">Témoignages</a>
+                        <a href="#contact" class="font-medium hover:text-primary transition-colors">Contact</a>
+                        <a href="#contact"
+                            class="bg-primary hover:bg-primary-dark text-white font-semibold py-2 px-6 rounded-full text-center transition-colors">
+                            Demander un audit
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-32 pb-20 md:pt-40 md:pb-28 animate-fade-in-up">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center gap-12 md:gap-16">
+                <!-- Hero Content -->
+                <div class="md:w-1/2">
+                    <span
+                        class="inline-block font-bold text-primary uppercase tracking-wider text-sm mb-4">Cyber-sécurité
+                        avancée</span>
+
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-black leading-tight mb-6">
+                        <span id="dynamic-headline">DataSecure : <span class="dynamic-word text-primary">protège,
+                                audite, forme.</span></span>
+                    </h1>
+
+                    <p class="text-lg text-gray-600 dark:text-gray-300 mb-8 max-w-lg">
+                        Nous aidons les entreprises à renforcer leur posture de sécurité avec des audits pointus, des
+                        solutions de sauvegarde robustes et une formation humaine.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#contact"
+                            class="inline-flex items-center justify-center bg-primary hover:bg-primary-dark text-white font-semibold py-3 px-8 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-1">
+                            Demander un audit
+                            <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                        <a href="#services"
+                            class="inline-flex items-center justify-center border-2 border-gray-300 dark:border-gray-600 hover:border-primary dark:hover:border-primary text-gray-700 dark:text-gray-300 hover:text-primary font-semibold py-3 px-8 rounded-full transition-all duration-300">
+                            Nos services
+                            <i class="fas fa-shield-alt ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Image -->
+                <div class="md:w-1/2">
+                    <div class="relative rounded-2xl overflow-hidden shadow-2xl">
+                        <img id="hero-img" src="assets/images/DS.jpeg" alt="Cybersécurité Illustration"
+                            class="w-full h-64 md:h-96 object-cover transition-all duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-primary/20 to-transparent"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section - MODIFIÉE (valeurs retirées) -->
+    <section id="about" class="py-20 animate-fade-in-up">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
+                <!-- Image de l'entreprise -->
+                <div class="lg:w-1/2">
+                    <div class="relative rounded-2xl overflow-hidden shadow-2xl">
+                        <img src="assets/images/datasecurebat.jpg" alt="DataSecure - Bureau de cybersécurité"
+                            class="w-full h-auto object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-primary/20 to-transparent"></div>
+                        <!-- Badge sur l'image -->
+                        <div
+                            class="absolute top-6 left-6 bg-white/90 dark:bg-gray-900/90 backdrop-blur-sm px-4 py-2 rounded-lg">
+                            <div class="flex items-center">
+                                <i class="fas fa-shield-alt text-primary mr-2"></i>
+                                <span class="font-bold">Depuis 2015</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contenu À propos -->
+                <div class="lg:w-1/2">
+                    <span class="inline-block font-bold text-primary uppercase tracking-wider text-sm mb-4">Notre
+                        histoire</span>
+
+                    <h2
+                        class="text-3xl md:text-4xl font-bold mb-6 bg-gradient-to-r from-gray-900 to-gray-700 dark:from-white dark:to-gray-300 bg-clip-text text-transparent">
+                        DataSecure, votre partenaire de confiance
+                    </h2>
+
+                    <p class="text-lg text-gray-600 dark:text-gray-300 mb-6">
+                        Fondée en 2015 par des experts en cybersécurité, <strong
+                            class="text-primary">DataSecure</strong> est née d'une conviction simple : la protection des
+                        données ne doit pas être un frein à l'innovation, mais un accélérateur de confiance.
+                    </p>
+
+                    <p class="text-lg text-gray-600 dark:text-gray-300 mb-8">
+                        Aujourd'hui, nous protégeons plus de <strong class="text-primary">250 entreprises</strong> de
+                        tous secteurs, grâce à une approche unique qui allie expertise technique de pointe et
+                        accompagnement humain. Notre mission : rendre la sécurité accessible, compréhensible et efficace
+                        pour tous.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Stats simplifiées - OPTIMISÉ POUR MOBILE -->
+            <div class="mt-16 pt-10 border-t border-gray-200 dark:border-gray-700">
+                <div class="flex flex-wrap justify-center gap-6 md:gap-8">
+                    <div class="text-center px-4">
+                        <div class="text-3xl font-bold text-gray-900 dark:text-white" id="clientsCount">0</div>
+                        <div class="text-gray-600 dark:text-gray-400 text-sm mt-2">Clients satisfaits</div>
+                    </div>
+                    <div class="text-center px-4">
+                        <div class="text-3xl font-bold text-gray-900 dark:text-white" id="availabilityCount">0</div>
+                        <div class="text-gray-600 dark:text-gray-400 text-sm mt-2">% Disponibilité</div>
+                    </div>
+                    <div class="text-center px-4">
+                        <div class="text-3xl font-bold text-gray-900 dark:text-white" id="supportCount">0</div>
+                        <div class="text-gray-600 dark:text-gray-400 text-sm mt-2">Support 24/7</div>
+                    </div>
+                    <div class="text-center px-4">
+                        <div class="text-3xl font-bold text-gray-900 dark:text-white" id="expertCount">0</div>
+                        <div class="text-gray-600 dark:text-gray-400 text-sm mt-2">Experts certifiés</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nouvelle Section Nos Valeurs -->
+    <section id="values" class="py-20 bg-gray-50 dark:bg-gray-900/50 animate-fade-in-up">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2
+                    class="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-gray-900 to-gray-700 dark:from-white dark:to-gray-300 bg-clip-text text-transparent">
+                    Nos Valeurs
+                </h2>
+                <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                    Les principes qui guident notre action et notre engagement envers nos clients.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                <!-- Valeur 1 -->
+                <div
+                    class="value-item bg-white dark:bg-gray-800 p-6 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-card dark:shadow-card-dark hover:shadow-xl transition-all duration-300">
+                    <div class="flex items-start mb-4">
+                        <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mr-4">
+                            <i class="fas fa-user-shield text-primary text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg mb-2">Confiance & Transparence</h4>
+                            <p class="text-gray-600 dark:text-gray-300">
+                                Nous établissons des relations durables basées sur l'honnêteté et la clarté totale.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Valeur 2 -->
+                <div
+                    class="value-item bg-white dark:bg-gray-800 p-6 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-card dark:shadow-card-dark hover:shadow-xl transition-all duration-300">
+                    <div class="flex items-start mb-4">
+                        <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mr-4">
+                            <i class="fas fa-lightbulb text-primary text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg mb-2">Innovation Pragmatique</h4>
+                            <p class="text-gray-600 dark:text-gray-300">
+                                Nous adoptons les technologies les plus récentes pour des solutions simples et
+                                efficaces.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Valeur 3 -->
+                <div
+                    class="value-item bg-white dark:bg-gray-800 p-6 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-card dark:shadow-card-dark hover:shadow-xl transition-all duration-300">
+                    <div class="flex items-start mb-4">
+                        <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mr-4">
+                            <i class="fas fa-hands-helping text-primary text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg mb-2">Accompagnement Proactif</h4>
+                            <p class="text-gray-600 dark:text-gray-300">
+                                Nous anticipons les risques plutôt que de simplement réagir aux incidents.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Valeur 4 -->
+                <div
+                    class="value-item bg-white dark:bg-gray-800 p-6 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-card dark:shadow-card-dark hover:shadow-xl transition-all duration-300">
+                    <div class="flex items-start mb-4">
+                        <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mr-4">
+                            <i class="fas fa-graduation-cap text-primary text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg mb-2">Pédagogie Bienveillante</h4>
+                            <p class="text-gray-600 dark:text-gray-300">
+                                Nous formons et sensibilisons sans jargon technique intimidant.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section - AMÉLIORÉE -->
+    <section id="services" class="py-20 animate-fade-in-up">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2
+                    class="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-gray-900 to-gray-700 dark:from-white dark:to-gray-300 bg-clip-text text-transparent">
+                    Nos Services
+                </h2>
+                <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                    Des solutions complètes pour protéger vos données et sensibiliser vos équipes aux enjeux de la
+                    cybersécurité.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Service 1 - Audit -->
+                <div
+                    class="service-card bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-card dark:shadow-card-dark border border-gray-100 dark:border-gray-700 hover:shadow-xl">
+                    <div class="flex flex-col items-center text-center mb-6">
+                        <div
+                            class="w-16 h-16 bg-blue-100 dark:bg-blue-900/30 rounded-xl flex items-center justify-center mb-4">
+                            <i class="fas fa-shield-alt text-blue-600 dark:text-blue-400 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">Audit de Sécurité</h3>
+                        <p class="text-primary font-semibold mt-2">Évaluation complète</p>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-300 mb-6 text-center">
+                        Analyse approfondie de votre infrastructure pour identifier et corriger les vulnérabilités.
+                    </p>
+                    <div class="space-y-3">
+                        <div class="flex items-center">
+                            <div
+                                class="w-8 h-8 bg-blue-100 dark:bg-blue-900/20 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-search text-blue-500 text-sm"></i>
+                            </div>
+                            <span class="text-gray-700 dark:text-gray-300">Scan des vulnérabilités</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div
+                                class="w-8 h-8 bg-blue-100 dark:bg-blue-900/20 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-file-alt text-blue-500 text-sm"></i>
+                            </div>
+                            <span class="text-gray-700 dark:text-gray-300">Rapport détaillé</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div
+                                class="w-8 h-8 bg-blue-100 dark:bg-blue-900/20 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-tasks text-blue-500 text-sm"></i>
+                            </div>
+                            <span class="text-gray-700 dark:text-gray-300">Plan d'action priorisé</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 2 - Sauvegarde -->
+                <div
+                    class="service-card bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-card dark:shadow-card-dark border border-gray-100 dark:border-gray-700 hover:shadow-xl">
+                    <div class="flex flex-col items-center text-center mb-6">
+                        <div
+                            class="w-16 h-16 bg-green-100 dark:bg-green-900/30 rounded-xl flex items-center justify-center mb-4">
+                            <i class="fas fa-cloud-upload-alt text-green-600 dark:text-green-400 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">Sauvegarde & Restauration</h3>
+                        <p class="text-primary font-semibold mt-2">Protection des données</p>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-300 mb-6 text-center">
+                        Solutions robustes de sauvegarde avec chiffrement avancé pour une protection optimale.
+                    </p>
+                    <div class="space-y-3">
+                        <div class="flex items-center">
+                            <div
+                                class="w-8 h-8 bg-green-100 dark:bg-green-900/20 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-sync-alt text-green-500 text-sm"></i>
+                            </div>
+                            <span class="text-gray-700 dark:text-gray-300">Backup automatique</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div
+                                class="w-8 h-8 bg-green-100 dark:bg-green-900/20 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-lock text-green-500 text-sm"></i>
+                            </div>
+                            <span class="text-gray-700 dark:text-gray-300">Chiffrement AES-256</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div
+                                class="w-8 h-8 bg-green-100 dark:bg-green-900/20 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-bolt text-green-500 text-sm"></i>
+                            </div>
+                            <span class="text-gray-700 dark:text-gray-300">Récupération instantanée</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 3 - Formation -->
+                <div
+                    class="service-card bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-card dark:shadow-card-dark border border-gray-100 dark:border-gray-700 hover:shadow-xl">
+                    <div class="flex flex-col items-center text-center mb-6">
+                        <div
+                            class="w-16 h-16 bg-purple-100 dark:bg-purple-900/30 rounded-xl flex items-center justify-center mb-4">
+                            <i class="fas fa-graduation-cap text-purple-600 dark:text-purple-400 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">Formation & Sensibilisation</h3>
+                        <p class="text-primary font-semibold mt-2">Équipes préparées</p>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-300 mb-6 text-center">
+                        Programmes de formation adaptés pour renforcer la culture sécurité dans votre organisation.
+                    </p>
+                    <div class="space-y-3">
+                        <div class="flex items-center">
+                            <div
+                                class="w-8 h-8 bg-purple-100 dark:bg-purple-900/20 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-laptop text-purple-500 text-sm"></i>
+                            </div>
+                            <span class="text-gray-700 dark:text-gray-300">Modules e-learning</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div
+                                class="w-8 h-8 bg-purple-100 dark:bg-purple-900/20 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-fish text-purple-500 text-sm"></i>
+                            </div>
+                            <span class="text-gray-700 dark:text-gray-300">Simulations phishing</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div
+                                class="w-8 h-8 bg-purple-100 dark:bg-purple-900/20 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-chart-line text-purple-500 text-sm"></i>
+                            </div>
+                            <span class="text-gray-700 dark:text-gray-300">Suivi de progression</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA Services -->
+            <div class="text-center mt-12">
+                <a href="#contact"
+                    class="inline-flex items-center justify-center bg-primary hover:bg-primary-dark text-white font-semibold py-3 px-8 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-1">
+                    <i class="fas fa-comments mr-2"></i> Parler de vos besoins
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solutions & Cas d'usage - REDESIGNÉE AVEC STYLE SOBRIÉTÉ -->
+    <section id="use-cases" class="py-20 bg-gray-50 dark:bg-gray-900/50 animate-fade-in-up">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2
+                    class="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-gray-900 to-gray-700 dark:from-white dark:to-gray-300 bg-clip-text text-transparent">
+                    Solutions & Cas d'usage
+                </h2>
+                <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                    Découvrez comment nous accompagnons différents secteurs dans la protection de leurs données
+                    sensibles.
+                </p>
+            </div>
+
+            <div class="cards-grid max-w-7xl mx-auto">
+                <!-- Secteur Santé - NOUVEAU DESIGN -->
+                <div class="use-case-card">
+                    <div class="image-container relative overflow-hidden">
+                        <img src="assets/images/Santé.png" alt="Secteur Santé" class="w-full h-64 md:h-72 object-cover">
+                        <!-- Badge titre -->
+                        <div
+                            class="card-badge absolute top-4 left-4 bg-black/35 text-white font-semibold px-4 py-2 rounded-lg text-sm backdrop-blur-sm">
+                            Secteur Santé
+                        </div>
+                        <!-- Flèche indicatrice -->
+                        <div
+                            class="arrow-indicator absolute bottom-4 left-1/2 transform -translate-x-1/2 text-white text-xl opacity-70 transition-all duration-300">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+
+                    <div
+                        class="drawer-container bg-white dark:bg-gray-800 rounded-b-xl overflow-hidden transition-all duration-500 max-h-0">
+                        <div class="p-6">
+                            <p class="mb-4"><strong class="text-primary dark:text-primary-light">Protection des données
+                                    médicales sensibles</strong> conformément au RGPD et aux normes HDS.</p>
+                            <ul class="space-y-2 text-gray-600 dark:text-gray-300">
+                                <li class="flex items-center">
+                                    <i class="fas fa-check-circle text-green-500 mr-2 text-sm"></i>
+                                    Chiffrement des dossiers patients
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check-circle text-green-500 mr-2 text-sm"></i>
+                                    Audit de conformité RGPD
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check-circle text-green-500 mr-2 text-sm"></i>
+                                    Formation du personnel médical
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cabinets d'avocats - NOUVEAU DESIGN -->
+                <div class="use-case-card">
+                    <div class="image-container relative overflow-hidden">
+                        <img src="assets/images/Avocat.webp" alt="Cabinets d'avocats"
+                            class="w-full h-64 md:h-72 object-cover">
+                        <!-- Badge titre -->
+                        <div
+                            class="card-badge absolute top-4 left-4 bg-black/35 text-white font-semibold px-4 py-2 rounded-lg text-sm backdrop-blur-sm">
+                            Cabinets d'avocats
+                        </div>
+                        <!-- Flèche indicatrice -->
+                        <div
+                            class="arrow-indicator absolute bottom-4 left-1/2 transform -translate-x-1/2 text-white text-xl opacity-70 transition-all duration-300">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+
+                    <div
+                        class="drawer-container bg-white dark:bg-gray-800 rounded-b-xl overflow-hidden transition-all duration-500 max-h-0">
+                        <div class="p-6">
+                            <p class="mb-4"><strong class="text-primary dark:text-primary-light">Confidentialité absolue
+                                    des dossiers clients</strong> et protection contre les fuites de données.</p>
+                            <ul class="space-y-2 text-gray-600 dark:text-gray-300">
+                                <li class="flex items-center">
+                                    <i class="fas fa-check-circle text-green-500 mr-2 text-sm"></i>
+                                    Sécurisation des échanges emails
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check-circle text-green-500 mr-2 text-sm"></i>
+                                    Archivage sécurisé des dossiers
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check-circle text-green-500 mr-2 text-sm"></i>
+                                    Protection anti-ransomware
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Établissements scolaires - NOUVEAU DESIGN -->
+                <div class="use-case-card">
+                    <div class="image-container relative overflow-hidden">
+                        <img src="assets/images/ecole.webp" alt="Établissements scolaires"
+                            class="w-full h-64 md:h-72 object-cover">
+                        <!-- Badge titre -->
+                        <div
+                            class="card-badge absolute top-4 left-4 bg-black/35 text-white font-semibold px-4 py-2 rounded-lg text-sm backdrop-blur-sm">
+                            Établissements scolaires
+                        </div>
+                        <!-- Flèche indicatrice -->
+                        <div
+                            class="arrow-indicator absolute bottom-4 left-1/2 transform -translate-x-1/2 text-white text-xl opacity-70 transition-all duration-300">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+
+                    <div
+                        class="drawer-container bg-white dark:bg-gray-800 rounded-b-xl overflow-hidden transition-all duration-500 max-h-0">
+                        <div class="p-6">
+                            <p class="mb-4"><strong class="text-primary dark:text-primary-light">Sécurisation des
+                                    données élèves</strong> et protection des infrastructures numériques éducatives.</p>
+                            <ul class="space-y-2 text-gray-600 dark:text-gray-300">
+                                <li class="flex items-center">
+                                    <i class="fas fa-check-circle text-green-500 mr-2 text-sm"></i>
+                                    Sécurisation des ENT
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check-circle text-green-500 mr-2 text-sm"></i>
+                                    Protection des données élèves
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check-circle text-green-500 mr-2 text-sm"></i>
+                                    Formation cybersécurité
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional sectors -->
+            <div
+                class="mt-16 bg-gradient-to-r from-primary/10 to-primary/5 dark:from-primary/20 dark:to-primary/10 rounded-2xl p-8">
+                <div class="flex flex-col md:flex-row items-center justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold mb-2">D'autres secteurs ?</h3>
+                        <p class="text-gray-600 dark:text-gray-300">
+                            Nous adaptons nos solutions à vos besoins spécifiques, quel que soit votre secteur
+                            d'activité.
+                        </p>
+                    </div>
+                    <a href="#contact"
+                        class="mt-4 md:mt-0 inline-flex items-center justify-center bg-primary hover:bg-primary-dark text-white font-semibold py-3 px-6 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-1">
+                        <i class="fas fa-handshake mr-2"></i> Discutons de votre cas
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Platform Section (for the navigation link) -->
+    <section id="platform" class="py-20 hidden">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">Accès Plateforme</h2>
+            <p class="text-gray-600 dark:text-gray-300 mb-8 max-w-2xl mx-auto">
+                Cette fonctionnalité sera disponible prochainement. En attendant, contactez-nous pour un audit
+                personnalisé.
+            </p>
+            <a href="#contact"
+                class="inline-flex items-center justify-center bg-primary hover:bg-primary-dark text-white font-semibold py-3 px-8 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl">
+                Nous contacter
+                <i class="fas fa-arrow-right ml-2"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Team Section - ANIMATION OVERLAY RESTAURÉE -->
+    <section id="team" class="py-20 animate-fade-in-up">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2
+                    class="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-gray-900 to-gray-700 dark:from-white dark:to-gray-300 bg-clip-text text-transparent">
+                    Notre Équipe
+                </h2>
+                <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                    Des experts passionnés à votre service pour assurer la sécurité de vos données.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Team Member 1 -->
+                <div class="team-card relative h-96 rounded-2xl overflow-hidden group cursor-pointer">
+                    <img src="assets/images/Josias.jpg" alt="Josias AMOUSSOU"
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div
+                        class="team-overlay absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/70 to-transparent p-6 flex flex-col justify-end">
+                        <div>
+                            <h4 class="text-xl font-bold text-white">Josias AMOUSSOU</h4>
+                            <p class="text-primary font-semibold mb-4">CEO & Fondateur</p>
+                            <p class="text-gray-300 text-sm mb-4">15 ans d'expérience en cybersécurité</p>
+                            <div class="flex space-x-3">
+                                <a href="#"
+                                    class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center text-white hover:bg-white hover:text-blue-600 transition-colors">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                                <a href="#"
+                                    class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center text-white hover:bg-white hover:text-blue-400 transition-colors">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a href="#"
+                                    class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center text-white hover:bg-white hover:text-blue-800 transition-colors">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                                <a href="#"
+                                    class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center text-white hover:bg-white hover:text-red-500 transition-colors">
+                                    <i class="fas fa-envelope"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Member 2 -->
+                <div class="team-card relative h-96 rounded-2xl overflow-hidden group cursor-pointer">
+                    <img src="assets/images/Moufid.jpg" alt="Moufid YNOUSSA"
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div
+                        class="team-overlay absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/70 to-transparent p-6 flex flex-col justify-end">
+                        <div>
+                            <h4 class="text-xl font-bold text-white">Moufid YNOUSSA</h4>
+                            <p class="text-primary font-semibold mb-4">Responsable Sécurité</p>
+                            <p class="text-gray-300 text-sm mb-4">Expert en audit et conformité</p>
+                            <div class="flex space-x-3">
+                                <a href="#"
+                                    class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center text-white hover:bg-white hover:text-blue-600 transition-colors">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                                <a href="#"
+                                    class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center text-white hover:bg-white hover:text-gray-900 transition-colors">
+                                    <i class="fab fa-github"></i>
+                                </a>
+                                <a href="#"
+                                    class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center text-white hover:bg-white hover:text-blue-800 transition-colors">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Member 3 -->
+                <div class="team-card relative h-96 rounded-2xl overflow-hidden group cursor-pointer">
+                    <img src="assets/images/Merry.jpg" alt="LITCHOU-AGBO Mery"
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div
+                        class="team-overlay absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/70 to-transparent p-6 flex flex-col justify-end">
+                        <div>
+                            <h4 class="text-xl font-bold text-white">LITCHOU-AGBO Mery</h4>
+                            <p class="text-primary font-semibold mb-4">Cloud Architect</p>
+                            <p class="text-gray-300 text-sm mb-4">Spécialiste infrastructures cloud</p>
+                            <div class="flex space-x-3">
+                                <a href="#"
+                                    class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center text-white hover:bg-white hover:text-gray-900 transition-colors">
+                                    <i class="fab fa-github"></i>
+                                </a>
+                                <a href="#"
+                                    class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center text-white hover:bg-white hover:text-blue-600 transition-colors">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                                <a href="#"
+                                    class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center text-white hover:bg-white hover:text-orange-500 transition-colors">
+                                    <i class="fas fa-globe"></i>
+                                </a>
+                                <a href="#"
+                                    class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center text-white hover:bg-white hover:text-red-500 transition-colors">
+                                    <i class="fas fa-envelope"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Member 4 -->
+                <div class="team-card relative h-96 rounded-2xl overflow-hidden group cursor-pointer">
+                    <img src="assets/images/Merveille.jpg" alt="DOUNWIROU BA Merveille"
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div
+                        class="team-overlay absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/70 to-transparent p-6 flex flex-col justify-end">
+                        <div>
+                            <h4 class="text-xl font-bold text-white">DOUNWIROU BA Merveille</h4>
+                            <p class="text-primary font-semibold mb-4">Support Client</p>
+                            <p class="text-gray-300 text-sm mb-4">Disponible 24/7 pour vos urgences</p>
+                            <div class="flex space-x-3">
+                                <a href="#"
+                                    class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center text-white hover:bg-white hover:text-blue-600 transition-colors">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                                <a href="#"
+                                    class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center text-white hover:bg-white hover:text-blue-800 transition-colors">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                                <a href="#"
+                                    class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center text-white hover:bg-white hover:text-green-500 transition-colors">
+                                    <i class="fab fa-whatsapp"></i>
+                                </a>
+                                <a href="#"
+                                    class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center text-white hover:bg-white hover:text-red-500 transition-colors">
+                                    <i class="fas fa-phone-alt"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 bg-gray-50 dark:bg-gray-900/50 animate-fade-in-up">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2
+                    class="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-gray-900 to-gray-700 dark:from-white dark:to-gray-300 bg-clip-text text-transparent">
+                    Ils nous font confiance
+                </h2>
+                <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                    Découvrez les retours d'expérience de nos clients satisfaits.
+                </p>
+            </div>
+
+            <div class="relative overflow-hidden">
+                <div class="carousel-track flex space-x-6 animate-scroll">
+                    <!-- Testimonial 1 -->
+                    <div
+                        class="min-w-[350px] bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg border border-gray-100 dark:border-gray-700">
+                        <div class="flex items-center mb-4">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=100&auto=format&fit=crop"
+                                alt="Client" class="w-12 h-12 rounded-full object-cover mr-4">
+                            <div>
+                                <h4 class="font-bold">Laura P.</h4>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm">Directrice, Acme Corp</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 dark:text-gray-300 italic">
+                            "DataSecure a transformé notre approche sécurité. Le rapport était clair et les actions
+                            immédiates."
+                        </p>
+                    </div>
+
+                    <!-- Testimonial 2 -->
+                    <div
+                        class="min-w-[350px] bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg border border-gray-100 dark:border-gray-700">
+                        <div class="flex items-center mb-4">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=100&auto=format&fit=crop"
+                                alt="Client" class="w-12 h-12 rounded-full object-cover mr-4">
+                            <div>
+                                <h4 class="font-bold">Marc D.</h4>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm">CTO, FintechX</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 dark:text-gray-300 italic">
+                            "Sauvegardes fiables et une restauration rapide lors de notre dernier incident.
+                            Indispensable."
+                        </p>
+                    </div>
+
+                    <!-- Testimonial 3 -->
+                    <div
+                        class="min-w-[350px] bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg border border-gray-100 dark:border-gray-700">
+                        <div class="flex items-center mb-4">
+                            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=100&auto=format&fit=crop"
+                                alt="Client" class="w-12 h-12 rounded-full object-cover mr-4">
+                            <div>
+                                <h4 class="font-bold">Hélène R.</h4>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm">CEO, StartupY</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 dark:text-gray-300 italic">
+                            "La formation phishing a été un révélateur pour nos équipes. Merci pour votre pédagogie."
+                        </p>
+                    </div>
+
+                    <!-- Testimonial 4 -->
+                    <div
+                        class="min-w-[350px] bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg border border-gray-100 dark:border-gray-700">
+                        <div class="flex items-center mb-4">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=100&auto=format&fit=crop"
+                                alt="Client" class="w-12 h-12 rounded-full object-cover mr-4">
+                            <div>
+                                <h4 class="font-bold">Julien M.</h4>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm">DSI, BigGroup</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 dark:text-gray-300 italic">
+                            "Une expertise rare combinée à une réactivité exemplaire. Je recommande vivement."
+                        </p>
+                    </div>
+
+                    <!-- Duplicate for seamless loop -->
+                    <div
+                        class="min-w-[350px] bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg border border-gray-100 dark:border-gray-700">
+                        <div class="flex items-center mb-4">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=100&auto=format&fit=crop"
+                                alt="Client" class="w-12 h-12 rounded-full object-cover mr-4">
+                            <div>
+                                <h4 class="font-bold">Laura P.</h4>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm">Directrice, Acme Corp</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 dark:text-gray-300 italic">
+                            "DataSecure a transformé notre approche sécurité. Le rapport était clair et les actions
+                            immédiates."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 animate-fade-in-up">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2
+                    class="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-gray-900 to-gray-700 dark:from-white dark:to-gray-300 bg-clip-text text-transparent">
+                    Contactez-nous
+                </h2>
+                <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                    Prêt à sécuriser vos données ? Contactez-nous pour un audit gratuit ou une démonstration.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Contact Form -->
+                <div class="glass-panel p-8 rounded-2xl">
+                    <form id="contactForm" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-gray-700 dark:text-gray-300 mb-2">Nom</label>
+                                <input type="text" required
+                                    class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white/50 dark:bg-gray-800/50 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 dark:text-gray-300 mb-2">Email</label>
+                                <input type="email" required
+                                    class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white/50 dark:bg-gray-800/50 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 dark:text-gray-300 mb-2">Sujet</label>
+                            <input type="text" required
+                                class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white/50 dark:bg-gray-800/50 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 dark:text-gray-300 mb-2">Message</label>
+                            <textarea rows="5" required
+                                class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white/50 dark:bg-gray-800/50 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors"></textarea>
+                        </div>
+                        <button type="submit"
+                            class="w-full bg-primary hover:bg-primary-dark text-white font-semibold py-3 px-8 rounded-lg transition-all duration-300 shadow-lg hover:shadow-xl">
+                            Envoyer le message
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Map & Info -->
+                <div class="space-y-6">
+                    <div class="glass-panel rounded-2xl overflow-hidden h-80">
+                        <iframe src="https://www.google.com/maps?q=DataSecure,+Cotonou,+Bénin&output=embed"
+                            class="w-full h-full border-0">
+                        </iframe>
+                    </div>
+                    <div class="glass-panel p-6 rounded-2xl">
+                        <h3 class="text-xl font-bold mb-4">DataSecure Bénin</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center">
+                                <i class="fas fa-map-marker-alt text-primary mr-3"></i>
+                                <span class="text-gray-600 dark:text-gray-300">
+                                    Rue 123, Quartier Les Cocotiers, Cotonou, Bénin
+                                </span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-envelope text-primary mr-3"></i>
+                                <span class="text-gray-600 dark:text-gray-300">
+                                    contact@datasecure.bj
+                                </span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-phone text-primary mr-3"></i>
+                                <span class="text-gray-600 dark:text-gray-300">
+                                    +229 61 00 00 00
+                                </span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-clock text-primary mr-3"></i>
+                                <span class="text-gray-600 dark:text-gray-300">
+                                    Lun - Ven: 8h - 17h
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 pt-16 pb-8">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <!-- Column 1 -->
+                <div>
+                    <img src="assets/images/DSB.png" alt="Logo" class="h-16 object-contain">
+                    <p class="text-gray-400 mb-6">
+                        Expert en cybersécurité et protection des données pour les entreprises modernes. Sécurisez votre
+                        avenir dès aujourd'hui.
+                    </p>
+                </div>
+
+                <!-- Column 2 - Navigation (selon exigences) -->
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-6">Navigation</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="hover:text-primary transition-colors">Accueil</a></li>
+                        <li><a href="#about" class="hover:text-primary transition-colors">À propos</a></li>
+                        <li><a href="#services" class="hover:text-primary transition-colors">Services</a></li>
+                        <li><a href="#use-cases" class="hover:text-primary transition-colors">Cas d'usage</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3 - Ressources (selon exigences) -->
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-6">Ressources</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#testimonials" class="hover:text-primary transition-colors">Témoignages</a></li>
+                        <li><a href="#contact" class="hover:text-primary transition-colors">Contact & Audit</a></li>
+                        <li><a href="assets/pages/documentation.html" class="hover:text-primary transition-colors">Documentation technique</a></li>
+                        <li><a href="assets/pages/mention-legal.html" class="hover:text-primary transition-colors">Mentions légales</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4 - Suivez-nous -->
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-6">Suivez-nous</h4>
+                    <p class="text-gray-400 mb-6">
+                        Restez informé de nos dernières actualités et alertes sécurité.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#"
+                            class="w-10 h-10 bg-gray-800 hover:bg-primary rounded-lg flex items-center justify-center transition-colors">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-gray-800 hover:bg-blue-400 rounded-lg flex items-center justify-center transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-gray-800 hover:bg-gray-900 rounded-lg flex items-center justify-center transition-colors">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-gray-800 hover:bg-red-600 rounded-lg flex items-center justify-center transition-colors">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-500 text-sm">
+                &copy; <span id="currentYear"></span> DataSecure. Tous droits réservés.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollToTop"
+        class="fixed bottom-8 right-8 w-12 h-12 bg-primary hover:bg-primary-dark text-white rounded-full shadow-lg flex items-center justify-center transition-all duration-300 z-40">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Theme Toggle Button - FIXED BOTTOM LEFT -->
+    <button id="themeToggleFixed"
+        class="fixed bottom-8 left-8 w-12 h-12 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-700 dark:text-yellow-400 rounded-full shadow-lg flex items-center justify-center transition-all duration-300 z-40">
+        <i class="fas fa-moon"></i>
+        <i class="fas fa-sun hidden"></i>
+    </button>
+
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>

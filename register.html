@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataSecure - Inscription</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- CSS spécifique -->
+    <link rel="stylesheet" href="assets/css/register.css">
+
+</head>
+
+<body
+    class="font-inter bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 min-h-screen p-4 transition-colors duration-300">
+
+    <!-- Logo en haut à gauche -->
+    <a href="index.html" class="absolute top-6 left-6 z-10">
+        <div class="flex items-center space-x-2">
+            <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                <i class="fas fa-shield-alt text-white"></i>
+            </div>
+            <span class="text-xl font-bold text-gray-800 dark:text-white">DataSecure</span>
+        </div>
+    </a>
+
+    <!-- Bouton thème -->
+    <button id="themeToggle"
+        class="absolute top-6 right-6 z-10 w-10 h-10 bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full flex items-center justify-center shadow-lg transition-colors duration-300">
+        <i class="fas fa-moon text-gray-700 dark:text-yellow-400"></i>
+        <i class="fas fa-sun text-yellow-500 hidden"></i>
+    </button>
+
+    <!-- Lien de connexion -->
+    <a href="login.html" class="absolute top-6 right-20 z-10">
+        <span class="text-sm text-primary hover:text-primary-dark font-medium transition-colors">
+            <i class="fas fa-sign-in-alt mr-1"></i>Se connecter
+        </span>
+    </a>
+
+    <!-- Carte d'inscription -->
+    <div class="max-w-4xl mx-auto mt-12">
+        <div class="glass-panel rounded-2xl p-8 shadow-2xl">
+            <!-- En-tête -->
+            <div class="text-center mb-8">
+                <div
+                    class="w-16 h-16 bg-primary/10 dark:bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-user-plus text-primary text-2xl"></i>
+                </div>
+                <h1 class="text-3xl font-bold text-gray-800 dark:text-white mb-2">Inscription Client</h1>
+                <p class="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                    Créez votre compte DataSecure pour bénéficier de nos services de protection des données
+                </p>
+            </div>
+
+            <!-- Formulaire -->
+            <form id="registerForm" class="space-y-8">
+                <!-- Section 1: Informations personnelles -->
+                <div class="bg-gray-50 dark:bg-gray-800/50 rounded-xl p-6 transition-colors duration-300">
+                    <h2 class="text-xl font-semibold text-gray-800 dark:text-white mb-6 flex items-center">
+                        <i class="fas fa-user-circle mr-3 text-primary"></i>
+                        Informations personnelles
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Civilité -->
+                        <div>
+                            <label class="block text-gray-700 dark:text-gray-300 mb-2 font-medium">
+                                <i class="fas fa-user-tag mr-2 text-primary"></i>Civilité *
+                            </label>
+                            <select id="civility" required
+                                class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors duration-300">
+                                <option value="" disabled selected>Sélectionnez</option>
+                                <option value="M.">M.</option>
+                                <option value="Mme">Mme</option>
+                                <option value="Autre">Autre</option>
+                            </select>
+                            <div class="error-message hidden text-red-500 dark:text-red-400 text-sm mt-1"
+                                id="civilityError"></div>
+                        </div>
+
+                        <!-- Nom -->
+                        <div>
+                            <label class="block text-gray-700 dark:text-gray-300 mb-2 font-medium">
+                                <i class="fas fa-id-card mr-2 text-primary"></i>Nom *
+                            </label>
+                            <input type="text" id="lastName" required
+                                class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors duration-300"
+                                placeholder="Votre nom">
+                            <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                                Lettres seulement, sans chiffres
+                            </div>
+                            <div class="error-message hidden text-red-500 dark:text-red-400 text-sm mt-1"
+                                id="lastNameError"></div>
+                        </div>
+
+                        <!-- Prénom -->
+                        <div>
+                            <label class="block text-gray-700 dark:text-gray-300 mb-2 font-medium">
+                                <i class="fas fa-user mr-2 text-primary"></i>Prénom *
+                            </label>
+                            <input type="text" id="firstName" required
+                                class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors duration-300"
+                                placeholder="Votre prénom">
+                            <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                                Lettres seulement, sans chiffres
+                            </div>
+                            <div class="error-message hidden text-red-500 dark:text-red-400 text-sm mt-1"
+                                id="firstNameError"></div>
+                        </div>
+
+                        <!-- Email -->
+                        <div>
+                            <label class="block text-gray-700 dark:text-gray-300 mb-2 font-medium">
+                                <i class="fas fa-envelope mr-2 text-primary"></i>Email *
+                            </label>
+                            <input type="email" id="email" required
+                                class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors duration-300"
+                                placeholder="votre@email.com">
+                            <div class="error-message hidden text-red-500 dark:text-red-400 text-sm mt-1"
+                                id="emailError"></div>
+                        </div>
+
+                        <!-- Téléphone -->
+                        <div>
+                            <label class="block text-gray-700 dark:text-gray-300 mb-2 font-medium">
+                                <i class="fas fa-phone mr-2 text-primary"></i>Téléphone *
+                            </label>
+                            <input type="tel" id="phone" required
+                                class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors duration-300"
+                                placeholder="+229 XX XX XX XX">
+                            <div class="error-message hidden text-red-500 dark:text-red-400 text-sm mt-1"
+                                id="phoneError"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2: Informations professionnelles -->
+                <div class="bg-gray-50 dark:bg-gray-800/50 rounded-xl p-6 transition-colors duration-300">
+                    <h2 class="text-xl font-semibold text-gray-800 dark:text-white mb-6 flex items-center">
+                        <i class="fas fa-briefcase mr-3 text-primary"></i>
+                        Informations professionnelles
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Société -->
+                        <div>
+                            <label class="block text-gray-700 dark:text-gray-300 mb-2 font-medium">
+                                <i class="fas fa-building mr-2 text-primary"></i>Société *
+                            </label>
+                            <input type="text" id="company" required
+                                class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors duration-300"
+                                placeholder="Nom de votre entreprise">
+                            <div class="error-message hidden text-red-500 dark:text-red-400 text-sm mt-1"
+                                id="companyError"></div>
+                        </div>
+
+                        <!-- Secteur d'activité -->
+                        <div>
+                            <label class="block text-gray-700 dark:text-gray-300 mb-2 font-medium">
+                                <i class="fas fa-industry mr-2 text-primary"></i>Secteur d'activité *
+                            </label>
+                            <select id="sector" required
+                                class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors duration-300">
+                                <option value="" disabled selected>Sélectionnez</option>
+                                <option value="Finance">Finance</option>
+                                <option value="Santé">Santé</option>
+                                <option value="Éducation">Éducation</option>
+                                <option value="Technologie">Technologie</option>
+                                <option value="Commerce">Commerce</option>
+                                <option value="Services">Services</option>
+                                <option value="Industrie">Industrie</option>
+                                <option value="Autre">Autre</option>
+                            </select>
+                            <div class="error-message hidden text-red-500 dark:text-red-400 text-sm mt-1"
+                                id="sectorError"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Sécurité -->
+                <div class="bg-gray-50 dark:bg-gray-800/50 rounded-xl p-6 transition-colors duration-300">
+                    <h2 class="text-xl font-semibold text-gray-800 dark:text-white mb-6 flex items-center">
+                        <i class="fas fa-shield-alt mr-3 text-primary"></i>
+                        Sécurité du compte
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Mot de passe -->
+                        <div>
+                            <label class="block text-gray-700 dark:text-gray-300 mb-2 font-medium">
+                                <i class="fas fa-lock mr-2 text-primary"></i>Mot de passe *
+                            </label>
+                            <div class="relative">
+                                <input type="password" id="password" required
+                                    class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors duration-300 pr-10"
+                                    placeholder="8+ caractères avec un spécial">
+                                <button type="button"
+                                    class="toggle-password absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-primary transition-colors">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                                Minimum 8 caractères avec au moins 1 caractère spécial (!@#$%^&*)
+                            </div>
+                            <div class="error-message hidden text-red-500 dark:text-red-400 text-sm mt-1"
+                                id="passwordError"></div>
+
+                            <!-- Indicateur de force -->
+                            <div class="mt-2">
+                                <div class="flex items-center space-x-2 mb-1">
+                                    <span class="text-xs text-gray-500 dark:text-gray-400">Force du mot de passe
+                                        :</span>
+                                    <span id="passwordStrength" class="text-xs font-medium">Faible</span>
+                                </div>
+                                <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                                    <div id="passwordStrengthBar" class="bg-red-500 h-2 rounded-full w-1/4"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Confirmation mot de passe -->
+                        <div>
+                            <label class="block text-gray-700 dark:text-gray-300 mb-2 font-medium">
+                                <i class="fas fa-lock mr-2 text-primary"></i>Confirmer le mot de passe *
+                            </label>
+                            <div class="relative">
+                                <input type="password" id="confirmPassword" required
+                                    class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors duration-300 pr-10"
+                                    placeholder="Retapez votre mot de passe">
+                                <button type="button"
+                                    class="toggle-password absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-primary transition-colors">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="error-message hidden text-red-500 dark:text-red-400 text-sm mt-1"
+                                id="confirmPasswordError"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Conditions -->
+                <div class="bg-gray-50 dark:bg-gray-800/50 rounded-xl p-6 transition-colors duration-300">
+                    <div class="flex items-start">
+                        <input type="checkbox" id="conditions" required
+                            class="w-5 h-5 text-primary rounded focus:ring-primary border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 mt-1">
+                        <label for="conditions" class="ml-3 text-gray-700 dark:text-gray-300">
+                            <span class="font-medium">J'accepte les conditions d'utilisation</span> de DataSecure,
+                            y compris la politique de confidentialité et les termes de service.
+                            Je comprends que mes données seront traitées de manière sécurisée.
+                        </label>
+                    </div>
+                    <div class="error-message hidden text-red-500 dark:text-red-400 text-sm mt-1" id="conditionsError">
+                    </div>
+                </div>
+
+                <!-- Messages d'erreur/succès globaux -->
+                <div id="globalMessage" class="hidden p-4 rounded-lg text-sm">
+                    <i class="fas fa-info-circle mr-2"></i>
+                    <span id="globalMessageText"></span>
+                </div>
+
+                <!-- Boutons -->
+                <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                    <button type="submit"
+                        class="flex-1 bg-primary hover:bg-primary-dark text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1 flex items-center justify-center">
+                        <i class="fas fa-user-plus mr-2"></i>
+                        Créer mon compte
+                    </button>
+
+                    <a href="index.html"
+                        class="flex-1 border-2 border-gray-300 dark:border-gray-600 hover:border-primary dark:hover:border-primary text-gray-700 dark:text-gray-300 hover:text-primary font-semibold py-3 px-6 rounded-lg transition-all duration-300 text-center flex items-center justify-center">
+                        <i class="fas fa-times mr-2"></i>
+                        Annuler
+                    </a>
+                </div>
+
+                <!-- Déjà inscrit -->
+                <div class="text-center pt-4 border-t border-gray-200 dark:border-gray-700">
+                    <p class="text-gray-600 dark:text-gray-300">
+                        Vous avez déjà un compte ?
+                        <a href="login.html"
+                            class="text-primary hover:text-primary-dark font-semibold ml-1 transition-colors">
+                            Connectez-vous
+                        </a>
+                    </p>
+                </div>
+            </form>
+        </div>
+
+        <!-- Copyright -->
+        <div class="text-center mt-8">
+            <p class="text-gray-500 dark:text-gray-400 text-sm">
+                &copy; <span id="currentYear"></span> DataSecure. Tous droits réservés.
+            </p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/js/register.js"></script>
+</body>
+
+</html>
